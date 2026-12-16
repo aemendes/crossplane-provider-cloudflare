@@ -3,12 +3,12 @@ module github.com/aemendes/crossplane-provider-cloudflare/access
 go 1.27.5
 
 require (
-	github.com/cloudflare/cloudflare-go/v7 v7.15.0
+	github.com/cloudflare/cloudflare-go/v7 v7.16.0
 	github.com/crossplane/crossplane-runtime v1.20.13
-	k8s.io/api v0.31.0
-	k8s.io/apimachinery v0.31.0
-	k8s.io/client-go v0.31.0
-	sigs.k8s.io/controller-runtime v0.19.0
+	k8s.io/api v0.31.14
+	k8s.io/apimachinery v0.31.14
+	k8s.io/client-go v0.31.14
+	sigs.k8s.io/controller-runtime v0.19.7
 )
 
 require (
