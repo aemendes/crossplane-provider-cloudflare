@@ -1,15 +1,28 @@
 version: 2
 updates:
+  # k8s.io/* and controller-runtime stay on the versions crossplane-runtime v1
+  # builds with (controller-runtime 0.25 breaks its status client). They move
+  # with the crossplane-runtime v2 migration, by hand.
   - package-ecosystem: gomod
     directory: /tunnel
     schedule: {interval: weekly}
     groups:
       go: {patterns: ["*"]}
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "sigs.k8s.io/controller-runtime"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
   - package-ecosystem: gomod
     directory: /access
     schedule: {interval: weekly}
     groups:
       go: {patterns: ["*"]}
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "sigs.k8s.io/controller-runtime"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
   - package-ecosystem: docker
     directories: [/tunnel, /access]
     schedule: {interval: weekly}

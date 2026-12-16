@@ -121,7 +121,7 @@ type ApplicationParams struct {
 
 func newApplicationBody(p ApplicationParams) zero_trust.AccessApplicationNewParamsBody {
 	body := zero_trust.AccessApplicationNewParamsBody{
-		Type:                    cf.F(zero_trust.ApplicationTypeSelfHosted),
+		Type:                    cf.F(zero_trust.AccessApplicationNewParamsBodyTypeSelfHosted),
 		Name:                    cf.F(p.Name),
 		Domain:                  cf.F(p.Domain),
 		HTTPOnlyCookieAttribute: cf.F(p.HTTPOnlyCookieAttribute),
@@ -276,7 +276,7 @@ func (c *Client) UpdateApplication(ctx context.Context, accountID, appID string,
 		body = newSaaSApplicationUpdateBody(p)
 	} else {
 		selfHosted := zero_trust.AccessApplicationUpdateParamsBody{
-			Type:                    cf.F(zero_trust.ApplicationTypeSelfHosted),
+			Type:                    cf.F(zero_trust.AccessApplicationUpdateParamsBodyTypeSelfHosted),
 			Name:                    cf.F(p.Name),
 			Domain:                  cf.F(p.Domain),
 			SessionDuration:         cf.F(p.SessionDuration),
